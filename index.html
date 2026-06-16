@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRANTAS — Kanwil DJPb Jawa Timur</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--navy:#05122E;--blue:#0D3880;--blue2:#1A5FD4;--sky:#38A8E8;--teal:#0ABFA3;--gold:#F5A623;--gold2:#FDE68A;--green:#22C55E;--red:#EF4444;--amber:#F59E0B;--bg:#EEF2F9;--surface:#FFFFFF;--surface2:#F5F8FE;--border:#D4DEEE;--text:#05122E;--text2:#3A5070;--text3:#7A9AB8;--font:'Sora',sans-serif;--mono:'IBM Plex Mono',monospace;--r:14px;--r-sm:9px;--shadow:0 2px 14px rgba(5,18,46,0.08);--shadow-lg:0 8px 36px rgba(5,18,46,0.13);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
+.topbar{background:var(--navy);height:58px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(255,255,255,0.06);box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+.topbar-left{display:flex;align-items:center;gap:14px;}.topbar-name{color:#fff;font-size:15px;font-weight:700;letter-spacing:-0.3px;}.topbar-sub{color:var(--sky);font-size:11px;margin-top:1px;opacity:0.85;}.topbar-right{display:flex;align-items:center;gap:10px;}
+.live-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);padding:5px 12px;border-radius:20px;font-size:11px;color:rgba(255,255,255,0.75);}
+.update-label{font-size:11px;color:var(--sky);font-family:var(--mono);opacity:0.8;}
+.hero{background:linear-gradient(130deg,var(--navy) 0%,var(--blue) 100%);padding:24px 28px 0;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(56,168,232,0.12),transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;left:-80px;bottom:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(10,191,163,0.09),transparent 70%);pointer-events:none;}
+.hero-inner{position:relative;z-index:1;}.hero-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;}
+.hero-title{font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.5px;}.hero-title span{color:var(--sky);}.hero-meta{font-size:12px;color:rgba(255,255,255,0.5);margin-top:5px;}
+.hero-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}.fpill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);border-radius:20px;padding:4px 12px;font-size:11px;color:#cfe6ff;}.fpill b{color:#fff;}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.1);border-radius:12px 12px 0 0;overflow:hidden;margin-top:4px;}
+.kpi-block{background:rgba(255,255,255,0.06);padding:20px 22px;position:relative;transition:background 0.2s;}.kpi-block.hi{background:rgba(255,255,255,0.11);}
+.kpi-block-label{font-size:10px;text-transform:uppercase;letter-spacing:0.9px;color:rgba(255,255,255,0.45);margin-bottom:6px;}.kpi-block-num{font-size:26px;font-weight:800;color:#fff;line-height:1;font-family:var(--mono);}.kpi-block-pct{font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;font-family:var(--mono);}
+.kpi-block-badge{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}.badge-up{background:rgba(34,197,94,0.18);color:#4ade80;}.badge-dn{background:rgba(239,68,68,0.18);color:#fca5a5;}
+.main{max-width:1400px;margin:0 auto;padding:22px 28px 40px;}
+.nav-tabs{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;display:flex;gap:0;overflow-x:auto;position:sticky;top:58px;z-index:150;}
+.nav-tab{padding:14px 18px;font-size:12px;font-weight:600;color:var(--text3);border:none;background:none;cursor:pointer;border-bottom:2.5px solid transparent;transition:all 0.15s;white-space:nowrap;font-family:var(--font);display:flex;align-items:center;gap:6px;}
+.nav-tab:hover{color:var(--text2);}.nav-tab.active{color:var(--navy);border-bottom-color:var(--gold);}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}.sec-line{width:4px;height:20px;background:var(--sky);border-radius:2px;flex-shrink:0;}.sec-title{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.6px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;animation:fadeUp 0.4s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card:nth-child(1){animation-delay:0.04s}.card:nth-child(2){animation-delay:0.09s}.card:nth-child(3){animation-delay:0.14s}.card:nth-child(4){animation-delay:0.18s}
+.card-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}.card-title{font-size:13px;font-weight:700;color:var(--text);}.card-sub{font-size:11px;color:var(--text3);margin-top:2px;}.card-body{padding:16px 18px;}.mb{margin-bottom:16px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px;}
+.kpi-mini{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden;transition:box-shadow 0.2s;}.kpi-mini:hover{box-shadow:var(--shadow);}
+.kpi-accent{position:absolute;top:0;left:0;width:4px;height:100%;}.kpi-label{font-size:10px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}.kpi-value{font-size:21px;font-weight:800;color:var(--text);letter-spacing:-0.5px;font-family:var(--font);}.kpi-sub{font-size:11px;color:var(--text3);margin-top:3px;}.kpi-trend{font-size:11px;font-weight:600;margin-top:4px;}.t-up{color:var(--green);}.t-dn{color:var(--red);}.t-neu{color:var(--text3);}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.chart-wrap{position:relative;width:100%;}
+.table-wrap{overflow-x:auto;}table{width:100%;border-collapse:collapse;font-size:12px;}th{padding:9px 12px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap;}td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text);}tr:last-child td{border-bottom:none;}tr:hover td{background:var(--surface2);}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}.p-green{background:#DCFCE7;color:#166534;}.p-amber{background:#FEF9C3;color:#854D0E;}.p-red{background:#FEE2E2;color:#991B1B;}.p-blue{background:#DBEAFE;color:#1E40AF;}.p-purple{background:#F3E8FF;color:#6B21A8;}
+.prog-wrap{display:flex;align-items:center;gap:8px;}.prog-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden;min-width:50px;}.prog-fill{height:100%;border-radius:3px;transition:width 0.5s;}.prog-val{font-size:11px;font-weight:700;min-width:38px;text-align:right;font-family:var(--mono);}
+.komp-wrap{display:flex;gap:14px;align-items:center;}.donut-svg{flex-shrink:0;}.legend{flex:1;display:flex;flex-direction:column;gap:8px;}.leg-item{display:flex;align-items:center;gap:8px;}.leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}.leg-label{font-size:12px;color:var(--text2);}.leg-val{font-size:12px;font-weight:700;color:var(--text);margin-left:auto;font-family:var(--mono);}
+.bar-group{display:flex;flex-direction:column;gap:10px;}.bar-row{display:flex;align-items:center;gap:8px;}.bar-lbl{font-size:11px;color:var(--text2);width:65px;flex-shrink:0;}.bar-track{flex:1;height:7px;background:#EEF2F9;border-radius:4px;overflow:hidden;}.bar-fill{height:100%;border-radius:4px;transition:width 0.7s ease;}.bar-val{font-size:11px;font-weight:600;color:var(--text);width:70px;text-align:right;font-family:var(--mono);}
+.kl-list{display:flex;flex-direction:column;gap:8px;}.kl-item{display:flex;flex-direction:column;gap:4px;}.kl-head{display:flex;justify-content:space-between;align-items:center;}.kl-name{font-size:11px;color:var(--text);font-weight:600;max-width:65%;}.kl-pct{font-size:11px;font-weight:700;font-family:var(--mono);}.kl-bar{height:5px;background:#EEF2F9;border-radius:3px;overflow:hidden;}.kl-fill{height:100%;border-radius:3px;}
+.kppn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}.kppn-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;}.kppn-name{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:5px;}.kppn-pct{font-size:18px;font-weight:800;font-family:var(--mono);color:var(--blue2);}.kppn-sub{font-size:10px;color:var(--text3);margin-top:2px;}.kppn-bar{height:4px;background:#D4DEEE;border-radius:2px;margin-top:6px;overflow:hidden;}.kppn-fill{height:100%;background:var(--blue2);border-radius:2px;}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}.prog-card{border-radius:12px;padding:14px;position:relative;overflow:hidden;}.prog-name{font-size:12px;font-weight:700;color:var(--navy);}.prog-stat{font-size:11px;margin-top:3px;color:var(--text2);}.prog-val{font-size:14px;font-weight:800;font-family:var(--mono);margin-top:3px;}.prog-detail{margin-top:6px;font-size:10px;color:var(--text2);line-height:1.5;}
+.pc1{background:#EFF6FF;border:1px solid #BFDBFE;}.pc2{background:#F0FDF4;border:1px solid #BBF7D0;}.pc3{background:#FFFBEB;border:1px solid #FDE68A;}.pc4{background:#FDF4FF;border:1px solid #E9D5FF;}.pc5{background:#FFF1F2;border:1px solid #FECDD3;}.pc6{background:#F0FAFA;border:1px solid #99F6E4;}.pc7{background:#F5F3FF;border:1px solid #DDD6FE;}
+.insight-box{background:linear-gradient(130deg,var(--navy) 0%,var(--blue) 100%);border-radius:var(--r);padding:20px;border:none;}
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}.insight-item{background:rgba(255,255,255,0.07);border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,0.1);}.insight-title{font-size:12px;font-weight:700;margin-bottom:5px;}.insight-text{font-size:11px;color:rgba(255,255,255,0.8);line-height:1.6;}
+.alert{border-radius:var(--r-sm);padding:12px 14px;font-size:12px;line-height:1.6;}.alert-warn{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;}.alert-info{background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;}.alert-succ{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;}.alert-red{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;}.alert-purple{background:#F5F3FF;border:1px solid #DDD6FE;color:#5B21B6;}
+.stab-group{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap;}.stab{background:var(--surface);border:1px solid var(--border);padding:7px 14px;border-radius:var(--r-sm);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);color:var(--text2);transition:all 0.15s;}.stab:hover{background:var(--bg);}.stab.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.tkd-comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}.tkd-comp{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;transition:box-shadow 0.2s;}.tkd-comp:hover{box-shadow:var(--shadow);}.tkd-comp-name{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:6px;}.tkd-comp-val{font-size:18px;font-weight:800;font-family:var(--mono);color:var(--blue2);}.tkd-comp-sub{font-size:10px;color:var(--text3);margin-top:2px;}.tkd-comp-bar{height:4px;background:#D4DEEE;border-radius:2px;margin-top:8px;overflow:hidden;}.tkd-comp-fill{height:100%;border-radius:2px;}
+.footer{text-align:center;padding:20px 28px;font-size:11px;color:var(--text3);border-top:1px solid var(--border);margin-top:8px;}.footer b{color:var(--text2);}
+.fade-in{animation:fadeUp 0.3s ease both;}
+@media(max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}.kppn-grid,.tkd-comp-grid{grid-template-columns:repeat(2,1fr);}.prog-grid{grid-template-columns:1fr 1fr;}.hero-top{flex-direction:column;}.kpi-strip{grid-template-columns:1fr;}.insight-grid{grid-template-columns:1fr;}.main{padding:16px;}.topbar,.nav-tabs{padding:0 16px;}}
+@media(max-width:600px){.prog-grid,.tkd-comp-grid{grid-template-columns:1fr;}}
+
+.card.flex-card{display:flex;flex-direction:column;}.card.flex-card .card-body{flex:1;}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-left"><div><div class="topbar-name">BRANTAS</div><div class="topbar-sub">Basis Realisasi ANggaran, Transfer, dan Analitik Strategis · Kanwil DJPb Jawa Timur</div></div></div>
+  <div class="topbar-right"><span class="update-label">Presscon 25 Mei 2026 · Data s.d. 30 April 2026</span></div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title">APBN Kita Regional <span>Jawa Timur 2026</span></div>
+        <div class="hero-meta">Konferensi Pers · Realisasi APBN s.d. 30 April 2026 · Surabaya, 25 Mei 2026</div>
+      </div>
+      <div class="hero-filters">
+        <div class="fpill">Tahun <b>2026</b></div>
+        <div class="fpill">s.d. 30/04/2026</div>
+        <div class="fpill">Presscon <b>Mei 2026</b></div>
+      </div>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-block hi">
+        <div class="kpi-block-label">Pendapatan Negara</div>
+        <div class="kpi-block-num">Rp86,85 T</div>
+        <div class="kpi-block-pct">28,76% dari target Rp301,95 T</div>
+        <div class="kpi-block-badge badge-up">▲ 7,14% yoy</div>
+      </div>
+      <div class="kpi-block">
+        <div class="kpi-block-label">Belanja Negara</div>
+        <div class="kpi-block-num">Rp39,02 T</div>
+        <div class="kpi-block-pct">34,73% dari pagu Rp112,35 T</div>
+        <div class="kpi-block-badge badge-dn">▼ 1,87% yoy</div>
+      </div>
+      <div class="kpi-block">
+        <div class="kpi-block-label">Surplus I-Account</div>
+        <div class="kpi-block-num">Rp47,82 T</div>
+        <div class="kpi-block-pct">25,22% dari target</div>
+        <div class="kpi-block-badge badge-up">▲ 15,83% yoy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="switchTab('overview',this)">Overview</button>
+  <button class="nav-tab" onclick="switchTab('ekonomi',this)">Kondisi Ekonomi</button>
+  <button class="nav-tab" onclick="switchTab('pajak',this)">Penerimaan Pajak</button>
+  <button class="nav-tab" onclick="switchTab('bcukai',this)">Bea & Cukai</button>
+  <button class="nav-tab" onclick="switchTab('pnbp',this)">PNBP & DJKN</button>
+  <button class="nav-tab" onclick="switchTab('bpp',this)">Belanja Pem. Pusat</button>
+  <button class="nav-tab" onclick="switchTab('tkd',this)">Transfer ke Daerah</button>
+  <button class="nav-tab" onclick="switchTab('kredit',this)">Kredit Program</button>
+  <button class="nav-tab" onclick="switchTab('isu',this)">Isu Strategis</button>
+</div>
+
+<div class="main" id="mainContent"></div>
+
+<div class="footer"><b>BRANTAS · Kanwil DJPb Provinsi Jawa Timur</b> &nbsp;·&nbsp; Konferensi Pers 25 Mei 2026 &nbsp;·&nbsp; Data per 30 April 2026 &nbsp;·&nbsp; © 2026 Direktorat Jenderal Perbendaharaan</div>
+
+<script>
+let currentTab='overview';let charts={};
+const destroyCharts=()=>{Object.values(charts).forEach(c=>{try{c.destroy()}catch(e){}});charts={};};
+const barC=v=>v>=50?'#22C55E':v>=35?'#F59E0B':'#EF4444';
+const pillC=v=>v>=50?'p-green':v>=35?'p-amber':'p-red';
+const pillL=v=>v>=50?'Baik':v>=35?'Cukup':'Perlu Percepatan';
+const fmtT=n=>n.toLocaleString('id-ID');
+const mkC=(id,h=195)=>`<div class="chart-wrap" style="height:${h}px;"><canvas id="${id}"></canvas></div>`;
+
+function switchTab(tab,btn){currentTab=tab;document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderTab();}
+
+function renderTab(){destroyCharts();const el=document.getElementById('mainContent');el.innerHTML='';el.className='main fade-in';
+if(currentTab==='overview')renderOverview();
+else if(currentTab==='ekonomi')renderEkonomi();
+else if(currentTab==='pajak')renderPajak();
+else if(currentTab==='bcukai')renderBCukai();
+else if(currentTab==='pnbp')renderPNBP();
+else if(currentTab==='bpp')renderBPP();
+else if(currentTab==='tkd')renderTKD();
+else if(currentTab==='kredit')renderKredit();
+else if(currentTab==='isu')renderIsu();}
+
+// ═══ OVERVIEW ═══
+function renderOverview(){
+document.getElementById('mainContent').innerHTML=`
+<div class="kpi-row" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);">
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--teal)"></div><div class="kpi-label">Pendapatan s.d. Apr</div><div class="kpi-value">Rp86,85 T</div><div class="kpi-trend t-up">▲ 7,14% yoy</div><div class="kpi-sub">28,76% dari target</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--gold)"></div><div class="kpi-label">Surplus I-Account</div><div class="kpi-value">Rp47,82 T</div><div class="kpi-trend t-up">▲ 15,83% yoy</div><div class="kpi-sub">Fiskal regional kuat</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--navy)"></div><div class="kpi-label">Pagu Belanja 2026</div><div class="kpi-value">Rp112,35 T</div><div class="kpi-trend t-neu">Turun dari Rp130,4 T (2025)</div><div class="kpi-sub">Realisasi Rp39,02 T (34,73%)</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--blue)"></div><div class="kpi-label">Penerimaan Pajak</div><div class="kpi-value">Rp36,90 T</div><div class="kpi-trend t-up">▲ 10,60% yoy</div><div class="kpi-sub">25,53% dari target</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--blue2)"></div><div class="kpi-label">Kepabeanan & Cukai</div><div class="kpi-value">Rp46,83 T</div><div class="kpi-trend t-up">▲ 4,03% yoy</div><div class="kpi-sub">30,97% dari target</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--sky)"></div><div class="kpi-label">BPP Tumbuh</div><div class="kpi-value">Rp14,02 T</div><div class="kpi-trend t-up">▲ 26,05% yoy</div><div class="kpi-sub">29,04% dari pagu — tertinggi 5 th</div></div>
+</div>
+<div class="grid-2 mb">
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Ringkasan Realisasi APBN s.d. 30 April 2026</div><div class="card-sub">Jawa Timur — Presscon 25 Mei 2026</div></div></div>
+    <div class="card-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Uraian</th><th>Pagu 2026</th><th>Real s.d. Apr 2026</th><th>% Real</th><th>Growth yoy</th></tr></thead>
+        <tbody>
+          <tr><td><b>A. PENDAPATAN NEGARA</b></td><td style="font-family:var(--mono)">301.944,41 M</td><td style="font-family:var(--mono)"><b>86.848,85 M</b></td><td>28,76%</td><td><span class="pill p-green">▲ 7,14%</span></td></tr>
+          <tr><td style="padding-left:20px">Penerimaan Pajak</td><td style="font-family:var(--mono)">144.533,79 M</td><td style="font-family:var(--mono)">36.898,49 M</td><td>25,53%</td><td><span class="pill p-green">▲ 10,60%</span></td></tr>
+          <tr><td style="padding-left:20px">Kepabeanan & Cukai</td><td style="font-family:var(--mono)">151.174,37 M</td><td style="font-family:var(--mono)">46.826,22 M</td><td>30,97%</td><td><span class="pill p-green">▲ 4,03%</span></td></tr>
+          <tr><td style="padding-left:20px">PNBP</td><td style="font-family:var(--mono)">6.236,25 M</td><td style="font-family:var(--mono)">3.124,14 M</td><td>50,10%</td><td><span class="pill p-green">▲ 16,34%</span></td></tr>
+          <tr><td><b>B. BELANJA NEGARA</b></td><td style="font-family:var(--mono)">112.350,31 M</td><td style="font-family:var(--mono)"><b>39.024,79 M</b></td><td>34,73%</td><td><span class="pill p-red">▼ 1,87%</span></td></tr>
+          <tr><td style="padding-left:20px">Belanja Pem. Pusat</td><td style="font-family:var(--mono)">48.283,42 M</td><td style="font-family:var(--mono)">14.019,81 M</td><td>29,04%</td><td><span class="pill p-green">▲ 26,05%</span></td></tr>
+          <tr><td style="padding-left:20px">Transfer ke Daerah</td><td style="font-family:var(--mono)">64.066,89 M</td><td style="font-family:var(--mono)">25.004,98 M</td><td>39,03%</td><td><span class="pill p-red">▼ 12,71%</span></td></tr>
+          <tr style="background:var(--surface2);font-weight:700;"><td><b>C. SURPLUS</b></td><td style="font-family:var(--mono)">189.594,10 M</td><td style="font-family:var(--mono)"><b>47.824,06 M</b></td><td>25,22%</td><td><span class="pill p-green">▲ 15,83%</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Komposisi Pendapatan vs Belanja</div><div class="card-sub">s.d. 30 April 2026</div></div></div>
+    <div class="card-body">${mkC('cOverview',240)}</div>
+  </div>
+</div>
+<div class="insight-box mb">
+  <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.55);">Poin Kunci — APBN Regional Jawa Timur s.d. 30 April 2026</div>
+  <div class="insight-grid">
+    <div class="insight-item"><div class="insight-title" style="color:#38A8E8;">Ekonomi Jatim</div><div class="insight-text">PDRB Jatim Q1-2026 tumbuh <b>5,96% yoy</b> — tertinggi dalam beberapa tahun. Didorong Belanja Pemerintah (+20,33%), PMTB (+7,5%), dan Konsumsi RT (+5,89%). Inflasi April terkendali 0,02% mtm / 2,85% yoy.</div></div>
+    <div class="insight-item"><div class="insight-title" style="color:#86efac;">Pendapatan Kuat</div><div class="insight-text">Pendapatan Rp86,85 T tumbuh 7,14% yoy. Pajak neto +10,60%, PNBP +16,34%, dan Kepabeanan & Cukai +4,03%. PNBP telah mencapai 50,1% dari target tahunan.</div></div>
+    <div class="insight-item"><div class="insight-title" style="color:#fde68a;">BPP Tertinggi 5 Tahun</div><div class="insight-text">Realisasi BPP Rp14,02 T (29,04%) — tertinggi dalam lima tahun terakhir, tumbuh +26,05% yoy. Belanja Modal melonjak +165,79% yoy. Kebijakan percepatan belanja berhasil.</div></div>
+    <div class="insight-item"><div class="insight-title" style="color:#fca5a5;">TKD Terkontraksi</div><div class="insight-text">TKD terkontraksi 12,71% yoy menjadi Rp25,00 T. DAK Fisik belum ada realisasi (menunggu juknis). DBH turun 54,64% yoy. Dana Desa turun 71,28% (realokasi ke KDMP).</div></div>
+  </div>
+</div>`;
+setTimeout(()=>{
+  charts.cOverview=new Chart(document.getElementById('cOverview'),{type:'bar',data:{
+    labels:['Pajak','Kepabeanan\n& Cukai','PNBP','BPP','TKD'],
+    datasets:[
+      {label:'Pagu (T)',data:[144.5,151.2,6.2,48.3,64.1],backgroundColor:'#C7DCFA',borderRadius:4},
+      {label:'Realisasi (T)',data:[36.9,46.8,3.1,14.0,25.0],backgroundColor:['#0D3880','#0D3880','#0D3880','#22C55E','#EF4444'],borderRadius:4}
+    ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},boxWidth:12}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{font:{size:11},callback:v=>v+' T'}}}}});
+},80);}
+
+// ═══ EKONOMI ═══
+function renderEkonomi(){
+document.getElementById('mainContent').innerHTML=`
+<div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--green)"></div><div class="kpi-label">PDB Indonesia Q1-2026</div><div class="kpi-value">5,61%</div><div class="kpi-trend t-up">yoy — melampaui rata-rata G20&ASEAN</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--teal)"></div><div class="kpi-label">PDRB Jawa Timur Q1-2026</div><div class="kpi-value">5,96%</div><div class="kpi-trend t-up">yoy — pertumbuhan terkuat</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--sky)"></div><div class="kpi-label">Inflasi April 2026</div><div class="kpi-value">2,42%</div><div class="kpi-trend t-neu">yoy Nasional — terkendali</div><div class="kpi-sub">Jatim: 2,85% yoy / 0,02% mtm</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--gold)"></div><div class="kpi-label">NTP Jawa Timur Apr</div><div class="kpi-value">116,46</div><div class="kpi-trend t-up">Tertinggi ke-2 se-Pulau Jawa</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--blue)"></div><div class="kpi-label">TPT Feb 2026</div><div class="kpi-value">3,55%</div><div class="kpi-trend t-up">Turun dari 3,61% (Feb 2025)</div><div class="kpi-sub">Pengangguran: 892,64 ribu</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--navy)"></div><div class="kpi-label">Neraca Dagang Jan-Mar</div><div class="kpi-value">−USD1,24 M</div><div class="kpi-trend t-up">Membaik — defisit Maret hanya USD0,07 M</div></div>
+</div>
+<div class="grid-2 mb">
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Pertumbuhan PDRB Jawa Timur (%,yoy)</div><div class="card-sub">Q1 2023 — Q1 2026</div></div></div>
+    <div class="card-body">${mkC('cPDRB',210)}</div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Komponen Pengeluaran Q1-2026 (%,yoy)</div><div class="card-sub">Perbandingan 2024–2026</div></div></div>
+    <div class="card-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Komponen</th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
+        <tbody>
+          <tr><td>Konsumsi RT (61,51%)</td><td>5,2%</td><td>5,12%</td><td><b>5,89%</b></td></tr>
+          <tr><td>Konsumsi Pemerintah (3,87%)</td><td>10,23%</td><td>1,92%</td><td><b>20,33%</b></td></tr>
+          <tr><td>PMTB / Investasi (26,56%)</td><td>5,42%</td><td>2,2%</td><td><b>7,5%</b></td></tr>
+          <tr><td>Ekspor (46,63%)</td><td>8,27%</td><td>6,3%</td><td><b>1,96%</b></td></tr>
+          <tr><td>Impor (-40,52%)</td><td>10,47%</td><td>4,9%</td><td><b>3%</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-succ" style="margin-top:10px;">Konsumsi Pemerintah tumbuh <b>20,33%</b> — menjadi <i>game changer</i> pertumbuhan Q1-2026. PMTB +7,5% menunjukkan investasi kuat.</div>
+    </div>
+  </div>
+</div>
+<div class="grid-2 mb" style="align-items:stretch;">
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Inflasi Jawa Timur April 2026</div><div class="card-sub">mtm 0,02% · yoy 2,85% · ytd 1,15%</div></div></div>
+    <div class="card-body">
+      <div class="kl-list" style="gap:12px;">
+        ${[['Inflasi IHK (yoy)','2,85%',65,'#0D3880'],['Volatile Food (15,8%)','3,37%',45,'#EF4444'],['Inti (65,0%)','2,44%',33,'#22C55E'],['Adm. Price (19,2%)','1,53%',20,'#F59E0B']].map(([n,v,w,c])=>`
+        <div class="kl-item"><div class="kl-head"><span class="kl-name">${n}</span><span class="kl-pct" style="color:${c}">${v}</span></div><div class="kl-bar"><div class="kl-fill" style="width:${w}%;background:${c}"></div></div></div>`).join('')}
+      </div>
+      <div class="alert alert-info" style="margin-top:10px;">Surabaya & Malang alami inflasi mtm; 9 daerah lain deflasi. Pendorong yoy: emas perhiasan, angkutan udara, daging ayam ras, beras.</div>
+    </div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Ketenagakerjaan Jawa Timur</div><div class="card-sub">Perkembangan Feb 2022–2026</div></div></div>
+    <div class="card-body">
+      <div class="kpi-row" style="grid-template-columns:1fr 1fr;margin-bottom:12px;">
+        <div class="kpi-mini" style="padding:12px"><div class="kpi-label">Penduduk Bekerja</div><div class="kpi-value" style="font-size:18px">24,25 Jt</div><div class="kpi-trend t-up">+388,04 ribu (yoy)</div></div>
+        <div class="kpi-mini" style="padding:12px"><div class="kpi-label">TPT Feb 2026</div><div class="kpi-value" style="font-size:18px">3,55%</div><div class="kpi-trend t-up">Turun dari 3,61%</div></div>
+      </div>
+      <div class="card-sub" style="margin-bottom:8px;">Distribusi per Sektor Dominan:</div>
+      <div class="bar-group">
+        ${[['Pertanian',31.76,'#0D3880'],['Perdagangan',18.62,'#1A5FD4'],['Industri Pengolahan',14.38,'#38A8E8'],['Akomodasi & Mamin',7.83,'#0ABFA3'],['Konstruksi',6.23,'#F59E0B']].map(([n,v,c])=>`
+        <div class="bar-row"><span class="bar-lbl">${n}</span><div class="bar-track"><div class="bar-fill" style="width:${v*2.5}%;background:${c}"></div></div><span class="bar-val">${v}%</span></div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>`;
+setTimeout(()=>{
+  const labels=['Q1-23','Q2-23','Q3-23','Q4-23','Q1-24','Q2-24','Q3-24','Q4-24','Q1-25','Q2-25','Q3-25','Q4-25','Q1-26'];
+  const data=[4.96,5.24,4.86,4.69,4.81,4.98,4.91,5.03,5.00,5.23,5.22,5.85,5.96];
+  charts.cPDRB=new Chart(document.getElementById('cPDRB'),{type:'line',data:{labels,datasets:[{label:'PDRB Jatim (%,yoy)',data,borderColor:'#1A5FD4',backgroundColor:'rgba(26,95,212,0.1)',tension:0.4,fill:true,pointBackgroundColor:data.map((_,i)=>i===12?'#22C55E':'#1A5FD4'),pointRadius:data.map((_,i)=>i===12?6:3)}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:9}}},y:{min:4.5,max:6.2,grid:{color:'rgba(0,0,0,0.05)'},ticks:{font:{size:11},callback:v=>v+'%'}}}}});
+},80);}
+
+// ═══ PAJAK ═══
+function renderPajak(){
+document.getElementById('mainContent').innerHTML=`
+<div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--navy)"></div><div class="kpi-label">Penerimaan Pajak Neto</div><div class="kpi-value">Rp36,90 T</div><div class="kpi-trend t-up">▲ 10,60% yoy</div><div class="kpi-sub">25,53% dari target Rp144,53 T</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--blue2)"></div><div class="kpi-label">Pajak Bruto</div><div class="kpi-value">Rp42,24 T</div><div class="kpi-trend t-up">▲ 6,98% yoy</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--gold)"></div><div class="kpi-label">PPN & PPnBM</div><div class="kpi-value">Rp17,52 T</div><div class="kpi-trend t-up">▲ 21,99% yoy</div><div class="kpi-sub">Aktivitas ekonomi kuat</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--sky)"></div><div class="kpi-label">PPh Orang Pribadi & PPh 21</div><div class="kpi-value">Rp4,19 T</div><div class="kpi-trend t-up">▲ 9,91% yoy</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--green)"></div><div class="kpi-label">PPh Badan</div><div class="kpi-value">Rp5,71 T</div><div class="kpi-trend t-up">▲ 1,12% yoy</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--teal)"></div><div class="kpi-label">PPh Final, 22 & 26</div><div class="kpi-value">Rp3,37 T</div><div class="kpi-trend t-up">▲ 1,35% yoy</div></div>
+</div>
+<div class="grid-2 mb" style="align-items:stretch;">
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Tren Penerimaan Pajak per Bulan 2026</div><div class="card-sub">Growth yoy per bulan</div></div></div>
+    <div class="card-body">${mkC('cPajakBulan',200)}</div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Sektor Penyumbang Pajak Bruto</div><div class="card-sub">Jan–Apr 2026 (kontribusi & growth)</div></div></div>
+    <div class="card-body">
+      <div class="kl-list" style="gap:14px;">
+        ${[['Industri Pengolahan','Rp23,76 T · kontribusi 56,2%','▲ 4,64% Bruto / ▲ 2,85% Neto',85,'#0D3880'],
+           ['Perdagangan','Rp9,02 T · kontribusi 21,3%','▲ 10,72% Bruto / ▲ 12,64% Neto',60,'#1A5FD4'],
+           ['Adm. Pemerintahan','Rp1,85 T · kontribusi 4,4%','▲ 21,87% Bruto / ▲ 21,33% Neto',25,'#38A8E8'],
+           ['Transportasi & Pergudangan','Rp1,43 T · kontribusi 3,4%','▲ 14,64% Bruto / ▲ 710,1% Neto',20,'#0ABFA3']].map(([n,v,g,w,c])=>`
+        <div class="kl-item">
+          <div class="kl-head"><span class="kl-name">${n}</span><span class="kl-pct" style="color:${c};font-size:10px">${g}</span></div>
+          <div style="font-size:10px;color:var(--text3);margin-bottom:3px">${v}</div>
+          <div class="kl-bar"><div class="kl-fill" style="width:${w}%;background:${c}"></div></div>
+        </div>`).join('')}
+      </div>
+      <div class="alert alert-succ" style="margin-top:10px;">4 sektor utama berkontribusi <b>85,3%</b> terhadap penerimaan bruto. Transportasi neto melonjak 710,1% didorong pemulihan logistik & perdagangan online.</div>
+    </div>
+  </div>
+</div>
+<div class="card mb">
+  <div class="card-header"><div><div class="card-title">Realisasi SPT Tahunan — Jawa Timur s.d. Mei 2026</div></div></div>
+  <div class="card-body">
+    <div class="grid-3">
+      <div style="text-align:center;padding:14px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)">
+        <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px">Capaian SPT</div>
+        <div style="font-size:28px;font-weight:800;color:var(--navy);font-family:var(--mono)">93,48%</div>
+        <div style="font-size:11px;color:var(--text2)">1.719.330 dari 1.839.174 WP</div>
+      </div>
+      <div style="text-align:center;padding:14px;background:#F0FDF4;border-radius:10px;border:1px solid #BBF7D0">
+        <div style="font-size:10px;color:#166534;text-transform:uppercase;letter-spacing:0.5px">SPT Kurang Bayar</div>
+        <div style="font-size:28px;font-weight:800;color:#166534;font-family:var(--mono)">Rp3,86 T</div>
+        <div style="font-size:11px;color:#166534">▲ 25,6% yoy (+Rp787,4 M)</div>
+      </div>
+      <div style="text-align:center;padding:14px;background:#FFFBEB;border-radius:10px;border:1px solid #FDE68A">
+        <div style="font-size:10px;color:#92400E;text-transform:uppercase;letter-spacing:0.5px">SPT Lebih Bayar</div>
+        <div style="font-size:28px;font-weight:800;color:#92400E;font-family:var(--mono)">Rp56,3 M</div>
+        <div style="font-size:11px;color:#92400E">▲ 582,8% yoy</div>
+      </div>
+    </div>
+    <div class="alert alert-info" style="margin-top:12px;">Strategi peningkatan kepatuhan: WA/email/voice blast, media sosial, iklan radio. <i>Pre-populated</i> SPT berbasis integrasi data (Coretax). Jatuh tempo SPT Badan diperpanjang hingga 31 Mei 2026.</div>
+  </div>
+</div>`;
+setTimeout(()=>{
+  charts.cPajakBulan=new Chart(document.getElementById('cPajakBulan'),{type:'bar',data:{
+    labels:['Jan','Feb','Mar','Apr'],
+    datasets:[{label:'Growth Pajak Neto yoy (%)',data:[8.8,21.3,3.4,11.6],backgroundColor:['#22C55E','#22C55E','#22C55E','#22C55E'],borderRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{callback:v=>v+'%',font:{size:11}}}}}});
+},80);}
+
+// ═══ BEA & CUKAI ═══
+function renderBCukai(){
+document.getElementById('mainContent').innerHTML=`
+<div class="kpi-row">
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--navy)"></div><div class="kpi-label">Total Bea & Cukai</div><div class="kpi-value">Rp46,83 T</div><div class="kpi-trend t-up">▲ 4,03% yoy</div><div class="kpi-sub">30,97% dari target Rp151,17 T</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--blue2)"></div><div class="kpi-label">Cukai</div><div class="kpi-value">Rp44,51 T</div><div class="kpi-trend t-up">▲ 3,81% yoy</div><div class="kpi-sub">30,75% dari target</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--green)"></div><div class="kpi-label">Bea Masuk</div><div class="kpi-value">Rp2,16 T</div><div class="kpi-trend t-up">▲ 14,29% yoy</div><div class="kpi-sub">35,71% dari target</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--red)"></div><div class="kpi-label">Bea Keluar</div><div class="kpi-value">Rp158,2 M</div><div class="kpi-trend t-dn">▼ 36,37% yoy</div><div class="kpi-sub">Turunnya harga CPO</div></div>
+</div>
+<div class="grid-2 mb">
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Penindakan Rokok Ilegal s.d. April 2026</div></div></div>
+    <div class="card-body">
+      <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+        <div style="padding:14px;background:#FEF2F2;border-radius:10px;border:1px solid #FECACA;text-align:center">
+          <div style="font-size:10px;color:#991B1B;text-transform:uppercase">Jumlah Penindakan</div>
+          <div style="font-size:24px;font-weight:800;color:#991B1B;font-family:var(--mono)">400</div>
+          <div style="font-size:11px;color:#991B1B">penindakan rokok ilegal</div>
+        </div>
+        <div style="padding:14px;background:#FFFBEB;border-radius:10px;border:1px solid #FDE68A;text-align:center">
+          <div style="font-size:10px;color:#92400E;text-transform:uppercase">Jumlah Batang</div>
+          <div style="font-size:24px;font-weight:800;color:#92400E;font-family:var(--mono)">123,5 Jt</div>
+          <div style="font-size:11px;color:#92400E">batang · Nilai Rp183,6 M</div>
+        </div>
+      </div>
+      <div class="alert alert-warn">Dominasi pelanggaran: <b>Rokok Polos 99,43%</b>. Jenis SKM 96,98%. Rokok Polos = 122.761.624 batang. SKM = 119.744.464 batang.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Penindakan Kepabeanan & Cukai</div></div></div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div style="padding:14px;background:#EFF6FF;border-radius:10px;border:1px solid #BFDBFE;text-align:center">
+          <div style="font-size:10px;color:#1E40AF;text-transform:uppercase">Total Penindakan</div>
+          <div style="font-size:28px;font-weight:800;color:#1E40AF;font-family:var(--mono)">801</div>
+        </div>
+        <div style="padding:14px;background:#F0FDF4;border-radius:10px;border:1px solid #BBF7D0;text-align:center">
+          <div style="font-size:10px;color:#166534;text-transform:uppercase">Nilai Barang</div>
+          <div style="font-size:24px;font-weight:800;color:#166534;font-family:var(--mono)">Rp1,12 T</div>
+        </div>
+      </div>
+      <div class="kl-list">
+        ${[['Impor (369 penindakan)','Rp926,49 M',83,'#1A5FD4'],['Cukai (421 penindakan)','Rp182,91 M',16,'#0ABFA3'],['Ekspor (10 penindakan)','Rp3,00 M',1,'#F59E0B'],['Fasilitas (1 penindakan)','—',0.5,'#7C3AED']].map(([n,v,w,c])=>`
+        <div class="kl-item"><div class="kl-head"><span class="kl-name">${n}</span><span class="kl-pct" style="color:${c}">${v}</span></div><div class="kl-bar"><div class="kl-fill" style="width:${w}%;background:${c}"></div></div></div>`).join('')}
+      </div>
+      <div class="alert alert-succ" style="margin-top:10px;">Penyelundupan 21,9 kg sabu digagalkan. Ratusan HP ilegal disembunyikan di dinding truk berhasil dicegat.</div>
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══ PNBP & DJKN ═══
+function renderPNBP(){
+document.getElementById('mainContent').innerHTML=`
+<div class="kpi-row" style="grid-template-columns:repeat(2,1fr);">
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--teal)"></div><div class="kpi-label">Total PNBP</div><div class="kpi-value">Rp3,12 T</div><div class="kpi-trend t-up">▲ 16,34% yoy</div><div class="kpi-sub">50,1% dari target Rp6,24 T</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--blue)"></div><div class="kpi-label">PNBP BLU</div><div class="kpi-value">Rp1,42 T</div><div class="kpi-trend t-up">▲ 7,45% yoy</div><div class="kpi-sub">38,66% dari target</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--sky)"></div><div class="kpi-label">PNBP Lainnya</div><div class="kpi-value">Rp1,70 T</div><div class="kpi-trend t-up">▲ 24,98% yoy</div><div class="kpi-sub">65,51% dari target</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--gold)"></div><div class="kpi-label">PSN — Proyek Strategis</div><div class="kpi-value">Rp40,35 M</div><div class="kpi-trend t-neu">Jalan Tol + Bendungan</div></div>
+</div>
+<div class="grid-2 mb" style="align-items:stretch;">
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Pola Realisasi PNBP per Bulan</div><div class="card-sub">BLU vs PNBP Lainnya (Rp Miliar)</div></div></div>
+    <div class="card-body">${mkC('cPNBPBulan',200)}</div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Capaian PNBP DJKN s.d. 30 April 2026</div><div class="card-sub">Target PNBP 2026: Rp317,02 M · Realisasi: Rp83,48 M (26,33%)</div></div></div>
+    <div class="card-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Capaian</th><th>Target</th><th>Realisasi</th><th>%</th></tr></thead>
+        <tbody>
+          <tr><td>Pokok Lelang</td><td>Rp5,04 T</td><td>Rp1,16 T</td><td><span class="pill p-amber">23,04%</span></td></tr>
+          <tr><td>PNBP Lelang</td><td>Rp137,63 M</td><td>Rp28,65 M</td><td><span class="pill p-amber">20,82%</span></td></tr>
+          <tr><td>PNBP Pengurusan Piutang Negara</td><td>Rp366,90 Jt</td><td>Rp64,49 Jt</td><td><span class="pill p-red">17,58%</span></td></tr>
+          <tr><td>PNBP Aset</td><td>Rp179,03 M</td><td>Rp54,77 M</td><td><span class="pill p-amber">30,60%</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info" style="margin-top:10px;">PPh Pengalihan Hak atas Tanah & Bangunan: Rp13,16 M · Bea Perolehan Hak (Pemda): Rp9,20 M · Penurunan saldo piutang negara senilai Rp5,96 M dari target Rp35,3 M.</div>
+    </div>
+  </div>
+</div>
+<div class="card mb">
+  <div class="card-header"><div><div class="card-title">Proyek Strategis Nasional (PSN) Jawa Timur s.d. April 2026</div></div></div>
+  <div class="card-body">
+    <div class="table-wrap"><table>
+      <thead><tr><th>Bulan</th><th>Jalan Tol</th><th>Bendungan</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Januari 2026</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Februari 2026</td><td>—</td><td>Rp18,91 M</td><td>Rp18,91 M</td></tr>
+        <tr><td>Maret 2026</td><td>Rp0,56 M</td><td>Rp3,47 M</td><td>Rp4,03 M</td></tr>
+        <tr><td>April 2026</td><td>Rp16,68 M</td><td>Rp0,73 M</td><td>Rp17,41 M</td></tr>
+        <tr style="font-weight:700;background:var(--surface2)"><td><b>TOTAL</b></td><td>Rp17,24 M</td><td>Rp23,11 M</td><td><b>Rp40,35 M</b></td></tr>
+      </tbody>
+    </table></div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;">
+      ${[['Bendungan Bagong','Rp23,11 M','#0D3880'],['Tol Ngawi-Kertosono-Kediri','Rp16,60 M','#1A5FD4'],['Tol Pasuruan-Probolinggo','Rp0,56 M','#38A8E8'],['Tol Probolinggo-Banyuwangi','Rp0,08 M','#0ABFA3']].map(([n,v,c])=>`
+      <div style="padding:10px;background:var(--surface2);border-radius:8px;border-left:3px solid ${c}"><div style="font-size:11px;font-weight:700;color:var(--navy)">${n}</div><div style="font-size:13px;font-weight:800;font-family:var(--mono);color:${c};margin-top:2px">${v}</div></div>`).join('')}
+    </div>
+  </div>
+</div>`;
+setTimeout(()=>{
+  charts.cPNBPBulan=new Chart(document.getElementById('cPNBPBulan'),{type:'bar',data:{
+    labels:['Jan','Feb','Mar','Apr'],
+    datasets:[
+      {label:'BLU',data:[78.92,698.17,461.65,292.97],backgroundColor:'#0D3880',borderRadius:4},
+      {label:'Lainnya',data:[0,587.51,324.58,351.80],backgroundColor:'#38A8E8',borderRadius:4}
+    ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},boxWidth:10}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:11}}},y:{stacked:true,grid:{color:'rgba(0,0,0,0.05)'},ticks:{font:{size:11},callback:v=>v+' M'}}}}});
+},80);}
+
+// ═══ BPP ═══
+function renderBPP(){
+document.getElementById('mainContent').innerHTML=`
+<div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--navy)"></div><div class="kpi-label">Realisasi BPP</div><div class="kpi-value">Rp14,02 T</div><div class="kpi-trend t-up">▲ 26,05% yoy · 29,04% dari pagu</div><div class="kpi-sub">Tertinggi dalam 5 tahun terakhir</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--blue2)"></div><div class="kpi-label">Belanja Pegawai</div><div class="kpi-value">Rp9,48 T</div><div class="kpi-trend t-up">▲ 17,66% yoy · 35,37% dari pagu</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--sky)"></div><div class="kpi-label">Belanja Barang</div><div class="kpi-value">Rp2,82 T</div><div class="kpi-trend t-up">▲ 20,07% yoy · 21,49% dari pagu</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--gold)"></div><div class="kpi-label">Belanja Modal</div><div class="kpi-value">Rp1,71 T</div><div class="kpi-trend t-up">▲ 165,79% yoy · 20,54% dari pagu</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--green)"></div><div class="kpi-label">Subsidi Energi Jatim</div><div class="kpi-value">Rp2.546 M</div><div class="kpi-trend t-up">▲ 714% yoy · 14,46 juta penerima</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--teal)"></div><div class="kpi-label">Subsidi Pupuk Jatim</div><div class="kpi-value">Rp1.201 M</div><div class="kpi-trend t-up">▲ 23% yoy · 1,23 juta petani</div></div>
+</div>
+<div class="grid-2 mb" style="align-items:stretch;">
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Realisasi BPP s.d. April 2022–2026</div><div class="card-sub">Tren 5 tahun (Rp Triliun & % Pagu)</div></div></div>
+    <div class="card-body">${mkC('cBPPTren',200)}</div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Rincian Komponen BPP</div><div class="card-sub">s.d. April 2026</div></div></div>
+    <div class="card-body">
+      <div class="kl-list" style="gap:14px">
+        ${[['Belanja Pegawai','Rp9,48 T · 35,37% dari pagu Rp26,81 T','Pengangkatan ASN baru + percepatan THR',35.37,'#0D3880'],
+           ['Belanja Barang','Rp2,82 T · 21,49% dari pagu Rp13,13 T','Bantuan Pemerintah Rp185,42 M (jalan/irigasi/peralatan)',21.49,'#1A5FD4'],
+           ['Belanja Modal','Rp1,71 T · 20,54% dari pagu Rp8,35 T','Gedung Rp893,96 M · Jalan Irigasi Jaringan Rp541,28 M',20.54,'#22C55E']].map(([n,v,d,w,c])=>`
+        <div class="kl-item">
+          <div class="kl-head"><span class="kl-name">${n}</span><span class="kl-pct" style="color:${c}">${w.toFixed(2)}%</span></div>
+          <div style="font-size:10px;font-weight:600;color:var(--text3)">${v}</div>
+          <div style="font-size:10px;color:var(--text3);margin-bottom:3px">${d}</div>
+          <div class="kl-bar"><div class="kl-fill" style="width:${w*2.5}%;background:${c}"></div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+<div class="grid-2 mb">
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Dukungan APBN untuk Pendidikan</div><div class="card-sub">Realisasi s.d. April 2026: Rp4,57 T (tertinggi 5 tahun)</div></div></div>
+    <div class="card-body">
+      <div class="kpi-mini" style="margin-bottom:12px"><div class="kpi-label">Sekolah Rakyat — Realisasi s.d. April 2026</div><div class="kpi-value">Rp578,78 M</div><div class="kpi-trend t-neu">17,01% dari pagu Rp3,40 T · 18 lokasi prioritas</div></div>
+      <div class="grid-2" style="gap:8px">
+        ${[['Paket 1 (5 Lok.)','Kab. Sampang, Surabaya, Gresik, Tuban, Jombang'],['Paket 2 (4 Lok.)','Kab. Nganjuk, Madiun, Ngawi, Pacitan'],['Paket 3 (4 Lok.)','Kota Pasuruan, Kab. Pasuruan, Kediri, Kota Kediri'],['Paket 4 (5 Lok.)','Kab. Malang, Kota Blitar, Trenggalek, Jember, Banyuwangi']].map(([p,d])=>`
+        <div style="padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border)"><div style="font-size:11px;font-weight:700;color:var(--navy)">${p}</div><div style="font-size:10px;color:var(--text2);margin-top:2px">${d}</div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Dukungan APBN untuk Infrastruktur</div><div class="card-sub">s.d. April 2026</div></div></div>
+    <div class="card-body">
+      ${[['Konektivitas','Rp429,26 M','27,57% dari pagu','Transportasi laut 15 unit · Jalan Nasional 825,24 km · 135 Jembatan','#0D3880'],
+         ['Ketahanan SDA','Rp290,46 M','16,14% dari pagu','Bendungan Karangnongko Bojonegoro, Bendo Ponorogo, Rehab Jatim Lerek Jombang','#38A8E8'],
+         ['Perumahan & Permukiman','Rp55,28 M','10,00% dari pagu','Perbaikan 2.400 rumah · Sanitasi 11.105 KK · Pelatihan 400 orang','#22C55E'],
+         ['Prasarana Strategis','Rp1.037,31 M','29,86% dari pagu','Sarpras pendidikan 18 lokasi + perekonomian, peribadatan, kesehatan','#F59E0B']].map(([n,v,p,d,c])=>`
+      <div style="display:flex;gap:10px;margin-bottom:10px;padding:10px;background:var(--surface2);border-radius:8px;border-left:3px solid ${c}">
+        <div style="flex:1"><div style="font-size:11px;font-weight:700;color:var(--navy)">${n}</div><div style="font-size:13px;font-weight:800;font-family:var(--mono);color:${c}">${v}</div><div style="font-size:10px;color:var(--text3)">${p} · ${d}</div></div>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>`;
+setTimeout(()=>{
+  charts.cBPPTren=new Chart(document.getElementById('cBPPTren'),{type:'bar',data:{
+    labels:['2022','2023','2024','2025','2026'],
+    datasets:[
+      {label:'Pagu (T)',data:[46.39,47.98,56.54,46.86,48.28],backgroundColor:'#C7DCFA',borderRadius:4},
+      {label:'Realisasi (T)',data:[11.33,11.99,15.07,11.12,14.02],backgroundColor:'#0D3880',borderRadius:4}
+    ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},boxWidth:10}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{callback:v=>v+' T',font:{size:11}}}}}});
+},80);}
+
+// ═══ TKD ═══
+function renderTKD(){
+document.getElementById('mainContent').innerHTML=`
+<div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+  <div class="kpi-mini"><div class="kpi-accent" style="background:#5B21B6"></div><div class="kpi-label">Pagu TKD 2026</div><div class="kpi-value">Rp64,07 T</div><div class="kpi-trend t-neu">Turun dari Rp83,52 T (2025)</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:#7C3AED"></div><div class="kpi-label">Realisasi TKD</div><div class="kpi-value">Rp25,00 T</div><div class="kpi-trend t-dn">▼ 12,71% yoy · 39,03% dari pagu</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--green)"></div><div class="kpi-label">Dana Desa</div><div class="kpi-value">42,57%</div><div class="kpi-trend t-up">Realisasi tertinggi % pagu</div><div class="kpi-sub">Rp1,12 T dari Rp2,62 T</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--sky)"></div><div class="kpi-label">DAK Non Fisik</div><div class="kpi-value">41,34%</div><div class="kpi-trend t-up">Rp6,86 T · ▲ 26,89% yoy</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--gold)"></div><div class="kpi-label">DAU</div><div class="kpi-value">40,62%</div><div class="kpi-trend t-dn">Rp15,61 T · ▼ 3,07% yoy</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--red)"></div><div class="kpi-label">DAK Fisik</div><div class="kpi-value">0,00%</div><div class="kpi-trend t-dn">Belum ada realisasi</div><div class="kpi-sub">Menunggu juknis & perubahan PMK</div></div>
+</div>
+<div class="card mb">
+  <div class="card-header"><div><div class="card-title">Rincian Realisasi TKD per Komponen</div><div class="card-sub">s.d. 30 April 2026 — Jawa Timur</div></div></div>
+  <div class="table-wrap">
+    <table><thead><tr><th>Komponen TKD</th><th>Pagu 2025 (M)</th><th>Real 2025 (M)</th><th>%Real 2025</th><th>Pagu 2026 (M)</th><th>Real 2026 (M)</th><th>%Real 2026</th><th>Growth yoy</th></tr></thead>
+    <tbody>
+      <tr><td><b>Dana Bagi Hasil</b></td><td>13.498,25</td><td>3.114,27</td><td>23,07%</td><td>5.783,07</td><td>1.412,57</td><td>24,43%</td><td><span class="pill p-red">▼ 54,64%</span></td></tr>
+      <tr><td><b>Dana Alokasi Umum</b></td><td>43.426,82</td><td>16.107,53</td><td>37,09%</td><td>38.434,03</td><td>15.613,68</td><td>40,62%</td><td><span class="pill p-red">▼ 3,07%</span></td></tr>
+      <tr><td><b>DAK Non Fisik</b></td><td>17.070,01</td><td>5.407,15</td><td>31,68%</td><td>16.598,79</td><td>6.861,32</td><td>41,34%</td><td><span class="pill p-green">▲ 26,89%</span></td></tr>
+      <tr><td><b>DAK Fisik</b></td><td>878,80</td><td>4,75</td><td>0,54%</td><td>626,21</td><td>0</td><td>0,00%</td><td><span class="pill p-red">▼ 100%</span></td></tr>
+      <tr><td><b>Dana Desa</b></td><td>8.033,76</td><td>3.890,97</td><td>48,43%</td><td>2.624,78</td><td>1.117,41</td><td>42,57%</td><td><span class="pill p-red">▼ 71,28%</span></td></tr>
+      <tr><td><b>Dana Insentif Fiskal</b></td><td>610,93</td><td>121,58</td><td>19,90%</td><td>—</td><td>0</td><td>0,00%</td><td><span class="pill p-red">▼ 100%</span></td></tr>
+      <tr style="background:var(--surface2);font-weight:700"><td><b>TOTAL TKD</b></td><td>83.518,57</td><td>28.646,25</td><td>34,30%</td><td>64.066,89</td><td>25.004,98</td><td>39,03%</td><td><span class="pill p-red">▼ 12,71%</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+<div class="grid-2 mb" style="align-items:stretch;">
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Dampak TKD terhadap Layanan Publik</div><div class="card-sub">s.d. April 2026</div></div></div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${[['5.031.248 Siswa','menerima BOS','#0D3880'],['1.127.641 Siswa PAUD','menerima BOP','#1A5FD4'],['88.580 Siswa','program kesetaraan','#38A8E8'],['774.501 Guru','menerima tunjangan','#0ABFA3']].map(([v,d,c])=>`
+        <div style="padding:12px;background:var(--surface2);border-radius:8px;border-left:3px solid ${c}"><div style="font-size:14px;font-weight:800;color:${c};font-family:var(--mono)">${v}</div><div style="font-size:11px;color:var(--text2)">${d}</div></div>`).join('')}
+      </div>
+      <div class="alert alert-warn" style="margin-top:12px;">DAK Fisik 0% per April 2026. Pemda perlu mempercepat penyaluran Dana Desa Tahap I sebelum batas 15 Juni 2026. Yang sudah salur Tahap I agar segera siapkan dokumen Tahap II.</div>
+    </div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;">
+    <div class="card-header"><div><div class="card-title">Tren Realisasi TKD 2023–2026</div><div class="card-sub">% Realisasi s.d. April</div></div></div>
+    <div class="card-body">${mkC('cTKDTren',200)}</div>
+  </div>
+</div>`;
+setTimeout(()=>{
+  charts.cTKDTren=new Chart(document.getElementById('cTKDTren'),{type:'line',data:{
+    labels:['2023','2024','2025','2026'],
+    datasets:[{label:'% Realisasi TKD s.d. April',data:[30.36,33.51,34.30,39.03],borderColor:'#7C3AED',backgroundColor:'rgba(124,58,237,0.1)',tension:0.4,fill:true,pointRadius:5,pointBackgroundColor:'#7C3AED'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{min:28,max:42,grid:{color:'rgba(0,0,0,0.05)'},ticks:{callback:v=>v+'%',font:{size:11}}}}}});
+},80);}
+
+// ═══ KREDIT PROGRAM ═══
+function renderKredit(){
+document.getElementById('mainContent').innerHTML=`
+<div class="kpi-row">
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--navy)"></div><div class="kpi-label">Total Kredit Program</div><div class="kpi-value">Rp18,91 T</div><div class="kpi-trend t-up">▲ 26,12% yoy</div><div class="kpi-sub">440.174 debitur s.d. April 2026</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--blue2)"></div><div class="kpi-label">KUR</div><div class="kpi-value">Rp18,09 T</div><div class="kpi-trend t-up">▲ 22,99% yoy</div><div class="kpi-sub">292.803 debitur</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--sky)"></div><div class="kpi-label">Ultra Mikro (UMi)</div><div class="kpi-value">Rp817 M</div><div class="kpi-trend t-up">▲ 188,54% yoy</div><div class="kpi-sub">147.371 debitur</div></div>
+  <div class="kpi-mini"><div class="kpi-accent" style="background:var(--gold)"></div><div class="kpi-label">Bank Penyalur KUR #1</div><div class="kpi-value">BRI 71,08%</div><div class="kpi-trend t-neu">Disusul Mandiri 11,72%</div></div>
+</div>
+<div class="grid-2 mb">
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">KUR per Sektor — Jawa Timur</div><div class="card-sub">Distribusi konsentrasi pada sektor produktif</div></div></div>
+    <div class="card-body">
+      <div class="kl-list" style="gap:14px">
+        ${[['Perdagangan','37,6%',75,'#0D3880'],['Pertanian','29,3%',60,'#22C55E'],['Jasa Sewa','12,3%',25,'#38A8E8'],['Industri','7,4%',15,'#F59E0B'],['Jasa Hiburan','6,3%',13,'#0ABFA3'],['Lainnya','7,1%',14,'#7C3AED']].map(([n,v,w,c])=>`
+        <div class="kl-item"><div class="kl-head"><span class="kl-name">${n}</span><span class="kl-pct" style="color:${c}">${v}</span></div><div class="kl-bar"><div class="kl-fill" style="width:${w}%;background:${c}"></div></div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div><div class="card-title">Bank Penyalur KUR Terbanyak</div><div class="card-sub">s.d. April 2026 — Jawa Timur</div></div></div>
+    <div class="card-body">
+      <div class="kl-list" style="gap:14px">
+        ${[['BRI','71,08%',71.08,'#1A5FD4'],['Bank Mandiri','11,72%',11.72,'#0D3880'],['Bank Jatim','6,33%',6.33,'#38A8E8'],['BNI','3,99%',3.99,'#22C55E'],['BSI','2,87%',2.87,'#F59E0B'],['Lainnya','7,1%',7.1,'#7C3AED']].map(([n,v,w,c])=>`
+        <div class="kl-item"><div class="kl-head"><span class="kl-name">${n}</span><span class="kl-pct" style="color:${c}">${v}</span></div><div class="kl-bar"><div class="kl-fill" style="width:${w}%;background:${c}"></div></div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card mb">
+  <div class="card-header"><div><div class="card-title">Tren Realisasi Kredit Program s.d. April 2022–2026</div><div class="card-sub">Penyaluran (Rp Miliar) & Debitur (ribu orang)</div></div></div>
+  <div class="card-body">${mkC('cKreditTren',210)}</div>
+</div>`;
+setTimeout(()=>{
+  charts.cKreditTren=new Chart(document.getElementById('cKreditTren'),{type:'bar',data:{
+    labels:['2022','2023','2024','2025','2026'],
+    datasets:[
+      {label:'Penyaluran (Rp M)',data:[23113,9004,15568,14994,18909],backgroundColor:'#0D3880',borderRadius:4,yAxisID:'y'},
+      {label:'Debitur (ribu)',data:[691.2,272.6,406.6,344.9,440.2],backgroundColor:'#F5A623',borderRadius:4,yAxisID:'y1'}
+    ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:11},boxWidth:10}}},
+    scales:{y:{type:'linear',position:'left',grid:{color:'rgba(0,0,0,0.05)'},ticks:{font:{size:10}}},
+    y1:{type:'linear',position:'right',grid:{display:false},ticks:{font:{size:10}}},
+    x:{grid:{display:false},ticks:{font:{size:11}}}}}});
+},80);}
+
+// ═══ ISU STRATEGIS ═══
+function renderIsu(){
+document.getElementById('mainContent').innerHTML=`
+<div class="sec-head"><div class="sec-line"></div><div class="sec-title">Isu Strategis — APBN Regional Jawa Timur s.d. April 2026</div></div>
+<div class="card mb">
+  <div class="card-header"><div><div class="card-title">Program Makan Bergizi Gratis (MBG) — Jawa Timur April 2026</div></div></div>
+  <div class="card-body">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+      ${[['4.461 SPPG','3.890 operasional + 571 persiapan','#0D3880'],['8,80 Juta Penerima','13,89% dari realisasi nasional','#22C55E'],['163.251 Petugas','118.701 kelompok penerima','#38A8E8'],['22.513 Supplier','9.081 UMKM, 1.740 Koperasi, 126 KDMP','#F59E0B']].map(([v,d,c])=>`
+      <div style="padding:12px;background:var(--surface2);border-radius:10px;border:1px solid var(--border);text-align:center"><div style="font-size:16px;font-weight:800;color:${c};font-family:var(--mono)">${v}</div><div style="font-size:10px;color:var(--text2);margin-top:4px">${d}</div></div>`).join('')}
+    </div>
+    <div class="alert alert-warn">Estimasi penyaluran MBG Jatim s.d. April 2026: <b>Rp7,69 T</b> (13,89% dari realisasi MBG nasional Rp55,34 T). Penambahan 389 SPPG baru di April 2026 membawa total penerima naik 50 ribu jiwa.</div>
+  </div>
+</div>
+<div class="card mb">
+  <div class="card-header"><div><div class="card-title">Koperasi Merah Putih (KMP) — Jawa Timur</div><div class="card-sub">Data per 12 Mei 2026 — simkopdes.go.id</div></div></div>
+  <div class="card-body">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+      ${[['8.494','Total Koperasi Berdiri · Semua ber-NPWP','#0D3880'],['7.745','Telah memiliki NIB','#1A5FD4'],['4.759','Telah melaksanakan RAT','#22C55E'],['2.516','Gerai pembangunan 100%','#0ABFA3']].map(([v,d,c])=>`
+      <div style="padding:12px;background:var(--surface2);border-radius:10px;border-left:4px solid ${c}"><div style="font-size:22px;font-weight:800;color:${c};font-family:var(--mono)">${v}</div><div style="font-size:10px;color:var(--text2);margin-top:2px">${d}</div></div>`).join('')}
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="card-sub" style="margin-bottom:8px">Modal Koperasi:</div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-lbl">Simp. Pokok</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:#0D3880"></div></div><span class="bar-val">Rp15,28 M</span></div>
+          <div class="bar-row"><span class="bar-lbl">Simp. Wajib</span><div class="bar-track"><div class="bar-fill" style="width:7%;background:#1A5FD4"></div></div><span class="bar-val">Rp1,13 M</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-sub" style="margin-bottom:8px">Dampak Ekonomi 2026:</div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-lbl">Vol. Transaksi</span><div class="bar-track"><div class="bar-fill" style="width:70%;background:#22C55E"></div></div><span class="bar-val">1,98 Jt</span></div>
+          <div class="bar-row"><span class="bar-lbl">Nilai Transaksi</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:#0ABFA3"></div></div><span class="bar-val">Rp15,33 M</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-warn" style="margin-top:10px;">Gerai: 2.516 selesai 100%, 622 selesai 76-99%, 790 selesai 51-75%, 1.366 selesai 21-50%, 1.125 hingga 20%. Kab. Tuban memimpin nilai transaksi (Rp9,80 M).</div>
+  </div>
+</div>
+<div class="insight-box">
+  <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.55);">Kesimpulan — APBN Regional Jawa Timur s.d. 30 April 2026</div>
+  <div class="insight-grid">
+    <div class="insight-item"><div class="insight-title" style="color:#86efac;">Makroekonomi Kuat</div><div class="insight-text">PDRB Jatim Q1-2026 tumbuh 5,96% yoy. Inflasi terkendali 2,85% yoy. NTP 116,46 (tertinggi ke-2 Jawa). TPT turun ke 3,55%. Aktivitas ekonomi dan perdagangan solid.</div></div>
+    <div class="insight-item"><div class="insight-title" style="color:#38A8E8;">Pendapatan On-Track</div><div class="insight-text">Pendapatan Rp86,85 T (28,76% dari target). Pajak neto +10,60%, PNBP sudah 50,1% dari target tahunan. Kepabeanan & Cukai +4,03% yoy didukung cukai tembakau.</div></div>
+    <div class="insight-item"><div class="insight-title" style="color:#fde68a;">BPP Akselerasi</div><div class="insight-text">BPP Rp14,02 T tumbuh +26,05% yoy — tertinggi dalam 5 tahun. Belanja Modal +165,79%. Percepatan belanja efektif mendukung pertumbuhan ekonomi Q1-2026.</div></div>
+    <div class="insight-item"><div class="insight-title" style="color:#fca5a5;">TKD Perlu Perhatian</div><div class="insight-text">TKD terkontraksi 12,71% yoy. DAK Fisik 0% karena juknis belum terbit. DBH turun drastis 54,64%. Pemda perlu percepat Dana Desa Tahap I sebelum 15 Juni 2026.</div></div>
+  </div>
+</div>`;
+}
+
+renderOverview();
+</script>
+</body>
+</html>
